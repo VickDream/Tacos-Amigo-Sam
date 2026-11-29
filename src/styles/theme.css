@@ -1,0 +1,57 @@
+/* ------------------------------------------------------------------ */
+/* Design tokens — identidad "parrilla nocturna" (ver store.config.ts) */
+/* Las fuentes se cargan con <link> en index.html para no bloquear CSS. */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #121212;
+  --bg-deep: #0b0b0b;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --surface-3: #303030;
+  --primary: #ff5722;
+  --primary-deep: #e64a19;
+  --primary-soft: rgba(255, 87, 34, 0.14);
+  --secondary: #ffc107;
+  --secondary-soft: rgba(255, 193, 7, 0.14);
+  --text: #fafafa;
+  --text-muted: #a3a3a3;
+  --border: rgba(250, 250, 250, 0.08);
+  --border-strong: rgba(250, 250, 250, 0.16);
+  --success: #22c55e;
+  --wa: #25d366;
+
+  --font-display: 'Anton', 'Oswald', 'Bebas Neue', system-ui, sans-serif;
+  --font-heading: 'Barlow Condensed', 'Oswald', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 30px -18px rgba(0, 0, 0, 0.9);
+  --shadow-sheet: 0 -20px 50px -20px rgba(0, 0, 0, 0.85);
+  --glow-primary: 0 10px 30px -12px rgba(255, 87, 34, 0.65);
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

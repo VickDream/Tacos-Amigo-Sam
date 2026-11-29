@@ -1,0 +1,328 @@
+/* ------------------------------------------------------------------ */
+/* Modal de confirmación y ticket de éxito                             */
+/* ------------------------------------------------------------------ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  max-height: 92svh;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+}
+
+.modal__panel--success {
+  align-items: center;
+  gap: 12px;
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__head h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px calc(16px + var(--safe-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg-deep);
+}
+
+.modal__helper {
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Selector de modalidad de entrega                                    */
+/* ------------------------------------------------------------------ */
+.fulfillment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fulfillment__options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.fulfillment-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.fulfillment-card:hover {
+  border-color: var(--border-strong);
+}
+
+.fulfillment-card.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.fulfillment-card__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.fulfillment-card strong {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.fulfillment-card small {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.fulfillment__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+}
+
+.fulfillment__label {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fulfillment__helper {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 8px;
+}
+
+.table-chip {
+  height: 46px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.table-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.table-chip.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  border-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Ticket resumen                                                      */
+/* ------------------------------------------------------------------ */
+.ticket-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+  border: 1px dashed var(--border-strong);
+}
+
+.ticket-preview h3 {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.ticket-preview>ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.ticket-preview__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticket-preview__item strong {
+  font-family: var(--font-heading);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ticket-preview__details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 3px;
+  padding-left: 10px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border-strong);
+}
+
+.pay-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.16), rgba(255, 87, 34, 0.12));
+  border: 1px solid rgba(255, 193, 7, 0.35);
+}
+
+.pay-banner>div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pay-banner span {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffe6a6;
+}
+
+.pay-banner strong {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+}
+
+.pay-banner p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.pay-banner__warn {
+  color: #ffe6a6 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Éxito                                                               */
+/* ------------------------------------------------------------------ */
+.success-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-size: 2.4rem;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.28), var(--bg-deep) 70%);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+}
+
+.modal__panel--success h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.modal__panel--success p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 40ch;
+}
+
+.modal__panel--success .success-hint {
+  font-size: 0.78rem;
+  color: #ffe6a6;
+}
+
+@media (max-width: 520px) {
+  .fulfillment__options {
+    grid-template-columns: 1fr;
+  }
+
+  .fulfillment-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fulfillment-card small {
+    margin-left: auto;
+    text-align: right;
+  }
+}
