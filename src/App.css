@@ -331,6 +331,15 @@ button:disabled {
   color: var(--text-muted);
 }
 
+.empty-state__img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 87, 34, 0.4);
+  margin-bottom: 8px;
+}
+
 .empty-state span {
   font-size: 2.6rem;
 }

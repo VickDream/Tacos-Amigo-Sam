@@ -26,13 +26,12 @@ const quesoGroup: OptionGroup = {
 
 const verduraGroup: OptionGroup = {
   id: "verdura",
-  label: "Verdura",
+  label: "Preparación",
   kind: "checkbox",
-  hint: "Sin costo · elige tu preparación",
+  hint: "Sin costo · elige cómo lo quieres",
   options: [
     { id: "con-todo", label: "Con todo" },
     { id: "sin-cebolla", label: "Sin cebolla" },
-    { id: "sin-cilantro", label: "Sin cilantro" },
   ],
 };
 
@@ -73,7 +72,7 @@ const drinkGroup = (): OptionGroup => ({
   required: true,
   hint: "Elige tu bebida",
   options: [
-    { id: "agua-medio", label: "1 Vaso de Agua 1/2 L" },
+    { id: "agua-medio", label: "1 Vaso de Agua 1/2 L (diferentes sabores)" },
     { id: "refresco-355", label: "Refresco 355ml" },
   ],
 });
@@ -114,7 +113,7 @@ export const categories: MenuCategory[] = [
     tagline: "Volcanes, gringas y tortas",
   },
   { id: "combos", name: "Combos", tagline: "Tacos + bebida al mejor precio" },
-  { id: "bebidas", name: "Bebidas", tagline: "Bien frías" },
+  { id: "bebidas", name: "Bebidas", tagline: "Refrescos y aguas frescas" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -124,12 +123,48 @@ export const categories: MenuCategory[] = [
 export const menuItems: MenuItem[] = [
   /* ----------------------------- TACOS ----------------------------- */
   {
+    id: "taco-sam",
+    name: "Taco Sam (La Especialidad)",
+    description: "¡La joya de la casa! Exquisita variedad de carnes, jamón, tocino doradito y piña asada directo de la plancha.",
+    price: 57,
+    categoryId: "tacos",
+    badge: "⭐ Especialidad de la Casa",
+    tag: "estrella",
+    highlight: true,
+    image: "/imgs/taco-sam.jpg",
+    groups: [...tacoModifiers()],
+  },
+  {
+    id: "corte-del-dia-tacos",
+    name: "Corte del Día (Premium)",
+    description: "Cortes finos a la plancha (Ribeye, Sirloin, Costilla, Aguja norteña). Cada fin de semana varía: pregunta con Amigo Sam cuál fue hoy.",
+    categoryId: "tacos",
+    priceOnRequest: true,
+    priceNote: "Precio según gramaje — Pregunta con Amigo Sam cuál fue hoy",
+    badge: "🔥 Ribeye / Sirloin / Costilla",
+    tag: "estrella",
+    highlight: true,
+    image: "/imgs/corte-del-dia.jpg",
+    groups: [
+      {
+        id: "termino",
+        label: "Término de cocción",
+        kind: "radio",
+        required: true,
+        options: proteinas(["Término medio", "Tres cuartos", "Bien cocido"]),
+      },
+      verduraGroup,
+      salsasGroup,
+    ],
+  },
+  {
     id: "taco-sencillo",
     name: "Taco Sencillo",
-    description: "Tortilla de maíz, carne a la plancha, cebolla y cilantro.",
+    description: "Tortilla de maíz, carne a la plancha y cebolla.",
     price: 39,
     categoryId: "tacos",
     tag: "popular",
+    image: "/imgs/taco-sencillo.jpg",
     groups: [
       {
         id: "proteina",
@@ -149,9 +184,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "taco-especial",
     name: "Taco Especial",
-    description: "Corte premium a la plancha con verdura fresca.",
+    description: "Corte premium a la plancha con cebolla y salsas.",
     price: 49,
     categoryId: "tacos",
+    image: "/imgs/taco-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -175,6 +211,7 @@ export const menuItems: MenuItem[] = [
     price: 49,
     categoryId: "tacos",
     badge: "2 carnes",
+    image: "/imgs/campechano.jpg",
     groups: [
       {
         id: "proteinas",
@@ -187,7 +224,6 @@ export const menuItems: MenuItem[] = [
           "Bistec",
           "Cecina",
           "Chorizo",
-          "Chuleta Ahumada",
           "Pollo",
         ]),
       },
@@ -197,11 +233,12 @@ export const menuItems: MenuItem[] = [
   {
     id: "campechano-especial",
     name: "Campechano Especial",
-    description: "Dos carnes especiales de la casa.",
+    description: "Dos carnes especiales de la casa a la plancha.",
     price: 59,
     categoryId: "tacos",
     badge: "2 carnes",
     tag: "especial",
+    image: "/imgs/campechano-especial.jpg",
     groups: [
       {
         id: "proteinas",
@@ -225,10 +262,11 @@ export const menuItems: MenuItem[] = [
   {
     id: "al-pastor",
     name: "Al Pastor",
-    description: "Trompo, piña, cebolla y cilantro.",
+    description: "Pastor a la plancha, piña y cebolla.",
     price: 45,
     categoryId: "tacos-preparados",
     tag: "popular",
+    image: "/imgs/al-pastor.jpg",
     groups: [...tacoModifiers()],
   },
   {
@@ -237,6 +275,7 @@ export const menuItems: MenuItem[] = [
     description: "Chorizo con queso fundido.",
     price: 50,
     categoryId: "tacos-preparados",
+    image: "/imgs/choriqueso.jpg",
     groups: [...tacoModifiers()],
   },
   {
@@ -245,6 +284,7 @@ export const menuItems: MenuItem[] = [
     description: "Bistec con queso derretido.",
     price: 50,
     categoryId: "tacos-preparados",
+    image: "/imgs/queso-carne.jpg",
     groups: [...tacoModifiers()],
   },
   {
@@ -253,6 +293,7 @@ export const menuItems: MenuItem[] = [
     description: "Bistec, jamón, piña y queso.",
     price: 57,
     categoryId: "tacos-preparados",
+    image: "/imgs/hawaiano.jpg",
     groups: [...tacoModifiers()],
   },
   {
@@ -261,6 +302,7 @@ export const menuItems: MenuItem[] = [
     description: "Pollo o bistec, tocino, pimiento y queso.",
     price: 57,
     categoryId: "tacos-preparados",
+    image: "/imgs/alambre.jpg",
     groups: [
       {
         id: "proteina",
@@ -274,11 +316,14 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: "taco-sam",
-    name: "Taco Sam",
-    description: "Variedad de carnes, jamón, tocino y piña.",
+    name: "Taco Sam (La Especialidad)",
+    description: "¡La especialidad de la casa! Variedad de carnes selectas, jamón, tocino y piña asada.",
     price: 57,
     categoryId: "tacos-preparados",
-    tag: "nuevo",
+    badge: "⭐ Especialidad de la Casa",
+    tag: "estrella",
+    highlight: true,
+    image: "/imgs/taco-sam.jpg",
     groups: [...tacoModifiers()],
   },
   {
@@ -287,15 +332,17 @@ export const menuItems: MenuItem[] = [
     description: "Pollo a la plancha con piña y queso.",
     price: 65,
     categoryId: "tacos-preparados",
+    image: "/imgs/pollito-tropical.jpg",
     groups: [...tacoModifiers()],
   },
   {
     id: "alambre-especial",
     name: "Alambre Especial",
-    description: "Para compartir: carnes, tocino, pimiento y queso.",
+    description: "Corte a la plancha: carnes, tocino, pimiento y queso fundido.",
     price: 149,
     categoryId: "tacos-preparados",
-    badge: "Para compartir",
+    badge: "Corte a la plancha",
+    image: "/imgs/alambre-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -309,14 +356,16 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: "corte-del-dia",
-    name: "Corte del Día",
+    name: "Corte del Día (Premium)",
     description:
-      "Corte a la parrilla según disponibilidad. El precio se confirma al pesar el corte.",
+      "Cortes finos a la plancha según disponibilidad (Ribeye, Sirloin, Costilla, Aguja norteña). Cada fin de semana varía los cortes. Pregunta con el Amigo Sam cuál fue el corte de hoy. El precio se confirma al pesar el corte.",
     categoryId: "tacos-preparados",
     priceOnRequest: true,
-    priceNote: "Precio según gramaje en existencia — Preguntar en caja",
-    badge: "Precio variable",
-    tag: "especial",
+    priceNote: "Precio según gramaje — Pregunta con Amigo Sam cuál fue hoy",
+    badge: "🔥 Ribeye / Sirloin / Costilla",
+    tag: "estrella",
+    highlight: true,
+    image: "/imgs/corte-del-dia.jpg",
     groups: [
       {
         id: "termino",
@@ -337,6 +386,7 @@ export const menuItems: MenuItem[] = [
     description: "Tostada crujiente con queso gratinado.",
     price: 57,
     categoryId: "especialidades",
+    image: "/imgs/volcan.jpg",
     groups: [
       {
         id: "proteina",
@@ -354,6 +404,7 @@ export const menuItems: MenuItem[] = [
     description: "Tostada con corte especial y queso gratinado.",
     price: 65,
     categoryId: "especialidades",
+    image: "/imgs/volcan-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -372,6 +423,7 @@ export const menuItems: MenuItem[] = [
     price: 70,
     categoryId: "especialidades",
     tag: "popular",
+    image: "/imgs/gringa.jpg",
     groups: [
       {
         id: "proteina",
@@ -389,6 +441,7 @@ export const menuItems: MenuItem[] = [
     description: "Tortilla de harina con carne especial.",
     price: 80,
     categoryId: "especialidades",
+    image: "/imgs/gringa-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -403,18 +456,27 @@ export const menuItems: MenuItem[] = [
   {
     id: "torta-pastor",
     name: "Torta de Al Pastor",
-    description: "Pastor, queso, aguacate, cebolla y cilantro.",
+    description: "En pan crujiente sin verdura. Con queso $80 o sencilla sin queso $70.",
     price: 70,
     categoryId: "especialidades",
+    image: "/imgs/torta-pastor.jpg",
     groups: [
       {
+        id: "queso-torta",
+        label: "Opción de queso",
+        kind: "radio",
+        required: true,
+        options: [
+          { id: "sin-queso", label: "Sin queso ($70)", price: 0 },
+          { id: "con-queso", label: "Con queso ($80)", price: 10 },
+        ],
+      },
+      {
         id: "ajustes",
-        label: "Quitar ingredientes",
+        label: "Ingredientes adicionales",
         kind: "checkbox",
         hint: "Sin costo",
         options: [
-          { id: "sin-cebolla", label: "Sin cebolla" },
-          { id: "sin-cilantro", label: "Sin cilantro" },
           { id: "sin-aguacate", label: "Sin aguacate" },
         ],
       },
@@ -424,9 +486,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "torta-especial",
     name: "Torta Especial",
-    description: "Combinación de la casa en pan crujiente.",
+    description: "Combinación de la casa en pan crujiente sin verdura.",
     price: 80,
     categoryId: "especialidades",
+    image: "/imgs/torta-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -441,13 +504,20 @@ export const menuItems: MenuItem[] = [
         ]),
       },
       {
+        id: "queso-torta",
+        label: "Queso",
+        kind: "checkbox",
+        hint: "Opcional",
+        options: [
+          { id: "con-queso", label: "Con queso extra", price: 10 },
+        ],
+      },
+      {
         id: "ajustes",
-        label: "Quitar ingredientes",
+        label: "Ingredientes adicionales",
         kind: "checkbox",
         hint: "Sin costo",
         options: [
-          { id: "sin-cebolla", label: "Sin cebolla" },
-          { id: "sin-cilantro", label: "Sin cilantro" },
           { id: "sin-aguacate", label: "Sin aguacate" },
         ],
       },
@@ -463,6 +533,7 @@ export const menuItems: MenuItem[] = [
     price: 99,
     categoryId: "combos",
     tag: "popular",
+    image: "/imgs/combo-duo.jpg",
     groups: [
       {
         id: "proteina",
@@ -474,7 +545,6 @@ export const menuItems: MenuItem[] = [
           "Cecina",
           "Chorizo",
           "Pollo",
-          "Chuleta Ahumada",
         ]),
       },
       drinkGroup(),
@@ -487,6 +557,7 @@ export const menuItems: MenuItem[] = [
     description: "2 tacos especiales + bebida.",
     price: 120,
     categoryId: "combos",
+    image: "/imgs/combo-especial.jpg",
     groups: [
       {
         id: "proteina",
@@ -509,42 +580,49 @@ export const menuItems: MenuItem[] = [
   {
     id: "refresco-355",
     name: "Refresco 355ml",
-    description: "Bien frío.",
+    description: "Refresco frío en lata.",
     price: 25,
     categoryId: "bebidas",
+    image: "/imgs/refresco-355.jpg",
     groups: [],
   },
   {
     id: "refresco-600",
     name: "Refresco 600ml",
-    description: "Bien frío, para compartir.",
+    description: "Refresco frío botella 600ml.",
     price: 30,
     categoryId: "bebidas",
+    image: "/imgs/refresco-600.jpg",
     groups: [],
   },
   {
     id: "jugo-embotellado",
     name: "Jugo Embotellado",
-    description: "Sabor del día.",
+    description: "Jugo embotellado de diferentes sabores.",
     price: 30,
     categoryId: "bebidas",
+    image: "/imgs/jugo-embotellado.jpg",
     groups: [],
   },
   {
-    id: "agua-medio",
-    name: "Agua del Día 1/2 L",
-    description: "Natural o de sabor.",
+    id: "agua-dia",
+    name: "Agua del Día (Diferentes sabores)",
+    description: "Agua fresca del día de diferentes sabores.",
     price: 30,
     categoryId: "bebidas",
-    groups: [],
-  },
-  {
-    id: "agua-litro",
-    name: "Agua del Día 1 L",
-    description: "Natural o de sabor.",
-    price: 50,
-    categoryId: "bebidas",
-    groups: [],
+    image: "/imgs/agua-medio.jpg",
+    groups: [
+      {
+        id: "tamano-agua",
+        label: "Tamaño",
+        kind: "radio",
+        required: true,
+        options: [
+          { id: "agua-medio", label: "1/2 Litro", price: 0 },
+          { id: "agua-litro", label: "1 Litro", price: 20 },
+        ],
+      },
+    ],
   },
 ];
 

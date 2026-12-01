@@ -13,7 +13,7 @@ import { categories, getItemsByCategory, menuItems } from "../data/menu";
 import { useOrder } from "../hooks/useOrder";
 import type { MenuCategory, MenuItem } from "../types/menu";
 // Iconos
-import { MapPin, Clock, Banknote } from "lucide-react";
+import { MapPin, Clock, Banknote, PartyPopper } from "lucide-react";
 
 function Home() {
   const order = useOrder();
@@ -44,6 +44,39 @@ function Home() {
         bump={order.bump}
         onOpenCart={order.openCart}
       />
+
+      <motion.section
+        className="events-banner events-banner--top"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
+        <div className="events-banner__decor" aria-hidden="true" />
+        <div className="events-banner__content">
+          <span className="events-banner__badge">
+            <PartyPopper size={18} /> Taquizas & Eventos Especiales
+          </span>
+          <h3>¡Invítanos a tu fiesta o a tus eventos!</h3>
+          <p>
+            Llevamos el auténtico sabor y la parrilla nocturna de <strong>Amigo Sam</strong> directo a tu fiesta, cumpleaños o reunión. ¡Arma tu paquete y cotiza sin compromiso!
+          </p>
+        </div>
+        <motion.a
+          href={`https://api.whatsapp.com/send?phone=${storeConfig.whatsappNumber}&text=${encodeURIComponent(
+            "¡Hola Amigo Sam! Me gustaría cotizar un servicio de taquiza para un evento/fiesta."
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="events-banner__btn"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          <span className="events-banner__btn-glow" />
+          <span className="events-banner__btn-text">
+            Cotizar por WhatsApp
+          </span>
+        </motion.a>
+      </motion.section>
 
       <section className="hero-strip">
         <div className="hero-strip__copy">

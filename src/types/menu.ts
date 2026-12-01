@@ -41,12 +41,15 @@ export interface MenuItem {
   description?: string
   price?: number
   categoryId: CategoryId
+  /** Ruta a la imagen del platillo */
+  image?: string
   /** La etiqueta tachada / "Corte del día" no tiene precio fijo. */
   priceNote?: string
   /** Si el precio lo confirma el cliente en caja (corte del día). */
   priceOnRequest?: boolean
   badge?: string
-  tag?: 'popular' | 'picante' | 'nuevo' | 'especial'
+  tag?: 'popular' | 'picante' | 'nuevo' | 'especial' | 'estrella'
+  highlight?: boolean
   groups: OptionGroup[]
 }
 

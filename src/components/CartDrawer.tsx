@@ -65,9 +65,13 @@ function CartDrawer({
             <div className="drawer__body">
               {lines.length === 0 ? (
                 <div className="empty-state">
-                  <span aria-hidden="true">🌮</span>
+                  <img
+                    src="/imgs/taco-logo.jpg"
+                    alt="Tacos Amigo Sam"
+                    className="empty-state__img"
+                  />
                   <p>Tu orden está vacía.</p>
-                  <small>Agrega unos tacos al pastor y volvemos.</small>
+                  <small>Agrega unos ricos tacos de asada y volvemos.</small>
                 </div>
               ) : (
                 <ul className="order-list">

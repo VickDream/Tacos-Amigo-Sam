@@ -21,23 +21,45 @@ function MenuCard({ item, onSelect }: MenuCardProps) {
 
   return (
     <motion.article
-      className="menu-card"
+      className={`menu-card ${item.highlight ? 'menu-card--highlight' : ''}`}
       layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
-      whileHover={{ y: -3 }}
+      whileHover={{ y: -4 }}
       whileTap={{ scale: 0.99 }}
     >
-      <div className="menu-card__media" aria-hidden="true">
-        <span>{emojiFor(item)}</span>
-        {item.badge && <span className="menu-card__badge">{item.badge}</span>}
+      <div className="menu-card__media">
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.name}
+            className="menu-card__img"
+            loading="lazy"
+          />
+        ) : (
+          <span aria-hidden="true">{emojiFor(item)}</span>
+        )}
+        {item.badge && (
+          <span
+            className={`menu-card__badge ${
+              item.highlight ? 'menu-card__badge--glow' : ''
+            }`}
+          >
+            {item.badge}
+          </span>
+        )}
       </div>
 
       <div className="menu-card__body">
         <header className="menu-card__head">
-          <h3>{item.name}</h3>
+          <h3 className={item.highlight ? 'menu-card__title--featured' : ''}>
+            {item.name}
+          </h3>
+          {item.tag === 'estrella' && (
+            <span className="tag tag--star">★ Estrella</span>
+          )}
           {item.tag === 'popular' && <span className="tag tag--fire">Popular</span>}
           {item.tag === 'nuevo' && <span className="tag tag--gold">Nuevo</span>}
           {item.tag === 'especial' && <span className="tag tag--gold">Especial</span>}

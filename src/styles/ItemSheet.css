@@ -52,6 +52,21 @@
   gap: 14px;
 }
 
+.sheet__head-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sheet__thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
 .sheet__head h2 {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 6vw, 2.1rem);

@@ -90,9 +90,18 @@ function ItemSheet({ item, onClose, onAdd }: ItemSheetProps) {
 
             <div className="sheet__scroll">
               <header className="sheet__head">
-                <div>
-                  <h2>{item.name}</h2>
-                  {item.description && <p>{item.description}</p>}
+                <div className="sheet__head-info">
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="sheet__thumb"
+                    />
+                  )}
+                  <div>
+                    <h2>{item.name}</h2>
+                    {item.description && <p>{item.description}</p>}
+                  </div>
                 </div>
                 <button
                   type="button"

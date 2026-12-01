@@ -24,15 +24,18 @@ function SuccessTicket({ orderId, onDismiss }: SuccessTicketProps) {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
           >
-            <motion.span
-              className="success-icon"
+            <motion.div
+              className="success-icon success-icon--img"
               initial={{ scale: 0.4, rotate: -18 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              aria-hidden="true"
             >
-              🌮
-            </motion.span>
+              <img
+                src="/imgs/taco-logo.jpg"
+                alt="Taco"
+                className="success-img"
+              />
+            </motion.div>
             <h2>¡Pedido enviado!</h2>
             <p>
               Tu pedido <strong>{orderId}</strong> se abrió en WhatsApp. Envíalo
