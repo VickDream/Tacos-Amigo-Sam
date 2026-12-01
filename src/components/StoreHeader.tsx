@@ -27,7 +27,7 @@ function StoreHeader({ count, bump, onOpenCart }: StoreHeaderProps) {
             🌮
           </span>
           <div>
-            <p className="brand__eyebrow">Taquería · Asada al carbón</p>
+            <p className="brand__eyebrow">Taquería · De Asada</p>
             <h1 className="brand__name">
               {storeConfig.shortName}
               <span> Taquería</span>

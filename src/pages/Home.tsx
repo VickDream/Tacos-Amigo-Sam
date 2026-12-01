@@ -47,11 +47,11 @@ function Home() {
 
       <section className="hero-strip">
         <div className="hero-strip__copy">
-          <p className="eyebrow">Carbón encendido · abierto ahora</p>
+          <p className="eyebrow">!Abierto Ahora¡</p>
           <h2>
             Tacos de asada
             <br />
-            <span>directo de la brasa</span>
+            <span>directo de la plancha</span>
           </h2>
           <p>
             Arma tu pedido, personaliza cada taco y envíalo por WhatsApp. Pagas
@@ -59,7 +59,7 @@ function Home() {
           </p>
           <div className="hero-strip__stats">
             <span>
-              <strong>$39</strong> desde
+              <strong>{formatMoney(39)}</strong> desde
             </span>
             <span>
               <strong>{storeConfig.maxTable}</strong> mesas

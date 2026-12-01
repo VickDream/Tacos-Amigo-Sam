@@ -78,8 +78,6 @@ export const fulfillmentOptions: FulfillmentOption[] = [
 ];
 
 export const formatMoney = (value: number): string =>
-  new Intl.NumberFormat("es-MX", {
-    style: "currency",
-    currency: "MXN",
+  `${new Intl.NumberFormat("es-MX", {
     maximumFractionDigits: 0,
-  }).format(value);
+  }).format(value)} MXN`;

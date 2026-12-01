@@ -126,7 +126,7 @@ export const menuItems: MenuItem[] = [
   {
     id: "taco-sencillo",
     name: "Taco Sencillo",
-    description: "Tortilla de maíz, carne al carbón, cebolla y cilantro.",
+    description: "Tortilla de maíz, carne a la plancha, cebolla y cilantro.",
     price: 39,
     categoryId: "tacos",
     tag: "popular",
@@ -149,7 +149,7 @@ export const menuItems: MenuItem[] = [
   {
     id: "taco-especial",
     name: "Taco Especial",
-    description: "Corte premium a la parrilla con verdura fresca.",
+    description: "Corte premium a la plancha con verdura fresca.",
     price: 49,
     categoryId: "tacos",
     groups: [
