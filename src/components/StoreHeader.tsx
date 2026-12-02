@@ -39,7 +39,7 @@ function StoreHeader({ count, bump, onOpenCart }: StoreHeaderProps) {
           <div className="brand__texts">
             <div className="brand__eyebrow-box">
               <span className="brand__live-dot" />
-              <p className="brand__eyebrow">Parrilla Nocturna · De Asada</p>
+              <p className="brand__eyebrow">Tacos Nocturnos · De Asada</p>
             </div>
             <h1 className="brand__name">
               {storeConfig.shortName}

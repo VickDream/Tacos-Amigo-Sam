@@ -43,8 +43,8 @@ const salsasGroup: OptionGroup = {
   options: [
     { id: "salsa-roja", label: "Salsa roja" },
     { id: "salsa-verde", label: "Salsa verde" },
-    { id: "salsa-piña", label: "Salsa de piña" },
-    { id: "limones", label: "Limones" },
+    { id: "salsa-pina", label: "Salsa de piña" },
+    { id: "sin-salsa", label: "Sin salsa" },
   ],
 };
 
@@ -592,7 +592,7 @@ export const menuItems: MenuItem[] = [
     description: "Refresco frío botella 600ml.",
     price: 30,
     categoryId: "bebidas",
-    image: "/imgs/refresco-600.jpg",
+    image: "/imgs/refresco-355.jpg",
     groups: [],
   },
   {

@@ -61,6 +61,17 @@ export const toggleOption = (
     return { ...state, [group.id]: [...current, optionId] }
   }
 
+  if (group.id === 'salsas') {
+    if (optionId === 'sin-salsa') {
+      return { ...state, [group.id]: current.includes('sin-salsa') ? [] : ['sin-salsa'] }
+    }
+    const filtered = current.filter((id) => id !== 'sin-salsa')
+    const next = filtered.includes(optionId)
+      ? filtered.filter((id) => id !== optionId)
+      : [...filtered, optionId]
+    return { ...state, [group.id]: next }
+  }
+
   const next = current.includes(optionId)
     ? current.filter((id) => id !== optionId)
     : [...current, optionId]

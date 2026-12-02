@@ -138,16 +138,18 @@ function ItemSheet({ item, onClose, onAdd }: ItemSheetProps) {
                 />
               ))}
 
-              <label className="note-field">
-                <span>Nota para la cocina (opcional)</span>
-                <textarea
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                  placeholder="Ej. bien dorado, sin lácteos, etc."
-                  rows={2}
-                  maxLength={160}
-                />
-              </label>
+              {item.categoryId !== 'bebidas' && (
+                <label className="note-field">
+                  <span>Nota para la cocina (opcional)</span>
+                  <textarea
+                    value={note}
+                    onChange={(event) => setNote(event.target.value)}
+                    placeholder="Ej. bien dorado, sin lácteos, etc."
+                    rows={2}
+                    maxLength={160}
+                  />
+                </label>
+              )}
             </div>
 
             <footer className="sheet__foot">
