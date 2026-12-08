@@ -52,7 +52,7 @@ const tacoModifiers = (): OptionGroup[] => [
   quesoGroup,
   tortillaGroup,
   verduraGroup,
-  salsasGroup,
+  // salsasGroup,
 ];
 
 const proteinas = (options: string[]): OptionGroup["options"] =>
@@ -125,7 +125,8 @@ export const menuItems: MenuItem[] = [
   {
     id: "taco-sam",
     name: "Taco Sam (La Especialidad)",
-    description: "¡La joya de la casa! Exquisita variedad de carnes, jamón, tocino doradito y piña asada directo de la plancha.",
+    description:
+      "¡La joya de la casa! Exquisita variedad de carnes, jamón, tocino doradito y piña asada directo de la plancha.",
     price: 57,
     categoryId: "tacos",
     badge: "⭐ Especialidad de la Casa",
@@ -137,11 +138,12 @@ export const menuItems: MenuItem[] = [
   {
     id: "corte-del-dia-tacos",
     name: "Corte del Día (Premium)",
-    description: "Cortes finos a la plancha (Ribeye, Sirloin, Costilla, Aguja norteña). Cada fin de semana varía: pregunta con Amigo Sam cuál fue hoy.",
+    description:
+      "Cortes finos a la plancha (Ribeye / Sirloin / T-Bone / Costilla Entrecot / Aguja Norteña / Picaña / Tampiqueña / New York). Cada fin de semana varía: pregunta con Amigo Sam cuál fue hoy.",
     categoryId: "tacos",
     priceOnRequest: true,
     priceNote: "Precio según gramaje — Pregunta con Amigo Sam cuál fue hoy",
-    badge: "🔥 Ribeye / Sirloin / Costilla",
+    badge: "🔥 Ribeye / Sirloin / T-Bone",
     tag: "estrella",
     highlight: true,
     image: "/imgs/corte-del-dia.jpg",
@@ -154,7 +156,7 @@ export const menuItems: MenuItem[] = [
         options: proteinas(["Término medio", "Tres cuartos", "Bien cocido"]),
       },
       verduraGroup,
-      salsasGroup,
+      // salsasGroup,
     ],
   },
   {
@@ -220,12 +222,7 @@ export const menuItems: MenuItem[] = [
         required: true,
         pick: 2,
         hint: "Selecciona exactamente 2",
-        options: proteinas([
-          "Bistec",
-          "Cecina",
-          "Chorizo",
-          "Pollo",
-        ]),
+        options: proteinas(["Bistec", "Cecina", "Chorizo", "Pollo"]),
       },
       ...tacoModifiers(),
     ],
@@ -317,7 +314,8 @@ export const menuItems: MenuItem[] = [
   {
     id: "taco-sam",
     name: "Taco Sam (La Especialidad)",
-    description: "¡La especialidad de la casa! Variedad de carnes selectas, jamón, tocino y piña asada.",
+    description:
+      "¡La especialidad de la casa! Variedad de carnes selectas, jamón, tocino y piña asada.",
     price: 57,
     categoryId: "tacos-preparados",
     badge: "⭐ Especialidad de la Casa",
@@ -338,7 +336,8 @@ export const menuItems: MenuItem[] = [
   {
     id: "alambre-especial",
     name: "Alambre Especial",
-    description: "Corte a la plancha: carnes, tocino, pimiento y queso fundido.",
+    description:
+      "Corte a la plancha: carnes, tocino, pimiento y queso fundido.",
     price: 149,
     categoryId: "tacos-preparados",
     badge: "Corte a la plancha",
@@ -362,7 +361,8 @@ export const menuItems: MenuItem[] = [
     categoryId: "tacos-preparados",
     priceOnRequest: true,
     priceNote: "Precio según gramaje — Pregunta con Amigo Sam cuál fue hoy",
-    badge: "🔥 Ribeye / Sirloin / Costilla",
+    badge:
+      "🔥 Ribeye / Sirloin / T-Bone / Costilla Entrecot / Aguja Norteña / Picaña / Tampiqueña / New York",
     tag: "estrella",
     highlight: true,
     image: "/imgs/corte-del-dia.jpg",
@@ -375,7 +375,7 @@ export const menuItems: MenuItem[] = [
         options: proteinas(["Término medio", "Tres cuartos", "Bien cocido"]),
       },
       verduraGroup,
-      salsasGroup,
+      // salsasGroup,
     ],
   },
 
@@ -456,7 +456,8 @@ export const menuItems: MenuItem[] = [
   {
     id: "torta-pastor",
     name: "Torta de Al Pastor",
-    description: "En pan crujiente sin verdura. Con queso $80 o sencilla sin queso $70.",
+    description:
+      "En pan crujiente sin verdura. Con queso $80 o sencilla sin queso $70.",
     price: 70,
     categoryId: "especialidades",
     image: "/imgs/torta-pastor.jpg",
@@ -476,11 +477,9 @@ export const menuItems: MenuItem[] = [
         label: "Ingredientes adicionales",
         kind: "checkbox",
         hint: "Sin costo",
-        options: [
-          { id: "sin-aguacate", label: "Sin aguacate" },
-        ],
+        options: [{ id: "sin-aguacate", label: "Sin aguacate" }],
       },
-      salsasGroup,
+      // salsasGroup,
     ],
   },
   {
@@ -508,20 +507,16 @@ export const menuItems: MenuItem[] = [
         label: "Queso",
         kind: "checkbox",
         hint: "Opcional",
-        options: [
-          { id: "con-queso", label: "Con queso extra", price: 10 },
-        ],
+        options: [{ id: "con-queso", label: "Con queso extra", price: 10 }],
       },
       {
         id: "ajustes",
         label: "Ingredientes adicionales",
         kind: "checkbox",
         hint: "Sin costo",
-        options: [
-          { id: "sin-aguacate", label: "Sin aguacate" },
-        ],
+        options: [{ id: "sin-aguacate", label: "Sin aguacate" }],
       },
-      salsasGroup,
+      // salsasGroup,
     ],
   },
 
@@ -540,12 +535,7 @@ export const menuItems: MenuItem[] = [
         label: "Proteína de tus 2 tacos",
         kind: "radio",
         required: true,
-        options: proteinas([
-          "Bistec",
-          "Cecina",
-          "Chorizo",
-          "Pollo",
-        ]),
+        options: proteinas(["Bistec", "Cecina", "Chorizo", "Pollo"]),
       },
       drinkGroup(),
       ...comboExtras(),
