@@ -31,7 +31,10 @@ const verduraGroup: OptionGroup = {
   hint: "Sin costo · elige cómo lo quieres",
   options: [
     { id: "con-todo", label: "Con todo" },
-    { id: "sin-cebolla", label: "Sin cebolla" },
+    { id: "con-nopales", label: "Nopales" },
+    { id: "con-jitomate", label: "Jitomate" },
+    { id: "con-papa", label: "Papa" },
+    { id: "sin-verdura", label: "Sin Verdura" },
   ],
 };
 
@@ -41,9 +44,9 @@ const salsasGroup: OptionGroup = {
   kind: "checkbox",
   hint: "Sin costo · puedes elegir varias",
   options: [
-    { id: "salsa-roja", label: "Salsa roja" },
-    { id: "salsa-verde", label: "Salsa verde" },
-    { id: "salsa-pina", label: "Salsa de piña" },
+    { id: "salsa-jamaica", label: "Salsa Jamaica" },
+    { id: "salsa-verde", label: "Salsa Verde" },
+    { id: "salsa-pina", label: "Salsa de Piña" },
     { id: "sin-salsa", label: "Sin salsa" },
   ],
 };
@@ -52,7 +55,7 @@ const tacoModifiers = (): OptionGroup[] => [
   quesoGroup,
   tortillaGroup,
   verduraGroup,
-  // salsasGroup,
+  salsasGroup,
 ];
 
 const proteinas = (options: string[]): OptionGroup["options"] =>
@@ -156,7 +159,7 @@ export const menuItems: MenuItem[] = [
         options: proteinas(["Término medio", "Tres cuartos", "Bien cocido"]),
       },
       verduraGroup,
-      // salsasGroup,
+      salsasGroup,
     ],
   },
   {
@@ -375,7 +378,7 @@ export const menuItems: MenuItem[] = [
         options: proteinas(["Término medio", "Tres cuartos", "Bien cocido"]),
       },
       verduraGroup,
-      // salsasGroup,
+      salsasGroup,
     ],
   },
 
@@ -479,7 +482,7 @@ export const menuItems: MenuItem[] = [
         hint: "Sin costo",
         options: [{ id: "sin-aguacate", label: "Sin aguacate" }],
       },
-      // salsasGroup,
+      salsasGroup,
     ],
   },
   {
@@ -516,7 +519,7 @@ export const menuItems: MenuItem[] = [
         hint: "Sin costo",
         options: [{ id: "sin-aguacate", label: "Sin aguacate" }],
       },
-      // salsasGroup,
+      salsasGroup,
     ],
   },
 
