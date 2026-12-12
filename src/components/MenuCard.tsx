@@ -77,6 +77,8 @@ function MenuCard({ item, onSelect }: MenuCardProps) {
           <div className="menu-card__price">
             {item.priceOnRequest ? (
               <span className="price price--ask">Preguntar en caja</span>
+            ) : item.priceLabel ? (
+              <span className="price">{item.priceLabel}</span>
             ) : (
               <span className="price">{formatMoney(item.price ?? 0)}</span>
             )}

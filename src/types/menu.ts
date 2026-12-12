@@ -40,6 +40,8 @@ export interface MenuItem {
   name: string
   description?: string
   price?: number
+  /** Texto personalizado para mostrar como precio (ej. "150 – 200 MXN") */
+  priceLabel?: string
   categoryId: CategoryId
   /** Ruta a la imagen del platillo */
   image?: string

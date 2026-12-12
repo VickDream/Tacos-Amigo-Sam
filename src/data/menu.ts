@@ -34,6 +34,7 @@ const verduraGroup: OptionGroup = {
     { id: "con-nopales", label: "Nopales" },
     { id: "con-jitomate", label: "Jitomate" },
     { id: "con-papa", label: "Papa" },
+    { id: "con-cebolla", label: "Cebolla Caramelizada" },
     { id: "sin-verdura", label: "Sin Verdura" },
   ],
 };

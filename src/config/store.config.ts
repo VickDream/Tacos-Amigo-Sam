@@ -24,7 +24,7 @@ export const storeConfig = {
   address: "Calle Aztecas S/N, Col. La Joya, Zinacantepec",
   currency: "MXN",
   /** Número de WhatsApp a 52 dígitos, sin "+", espacios ni guiones. */
-  whatsappNumber: "527291232560",
+  whatsappNumber: "527223508841",
   hours: "Jue a Dom · 6:00 pm – 11:00 pm",
   /** Cobro en persona, siempre. */
   payment: "Cobro en caja (efectivo o transferencia)",
@@ -81,3 +81,8 @@ export const formatMoney = (value: number): string =>
   `${new Intl.NumberFormat("es-MX", {
     maximumFractionDigits: 0,
   }).format(value)} MXN`;
+
+/* ------------------------------------------------------------------ */
+/* Configuración de Google Sheets (Cortes del Día)                    */
+/* ------------------------------------------------------------------ */
+export { sheetsConfig } from "./sheets.config";

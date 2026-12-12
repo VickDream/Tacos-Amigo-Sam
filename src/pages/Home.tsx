@@ -9,7 +9,7 @@ import StickyOrderBar from "../components/StickyOrderBar";
 import StoreHeader from "../components/StoreHeader";
 import SuccessTicket from "../components/SuccessTicket";
 import { formatMoney, storeConfig } from "../config/store.config";
-import { categories, getItemsByCategory, menuItems } from "../data/menu";
+import { useMenu } from "../hooks/useMenu";
 import { useOrder } from "../hooks/useOrder";
 import type { MenuCategory, MenuItem } from "../types/menu";
 // Iconos
@@ -17,6 +17,7 @@ import { MapPin, Clock, Banknote, PartyPopper } from "lucide-react";
 
 function Home() {
   const order = useOrder();
+  const { categories, items: allItems, getItemsByCategory } = useMenu();
   const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>(
     categories[0].id,
   );
@@ -28,12 +29,12 @@ function Home() {
   const countsByCategory = useMemo(() => {
     const counts: Record<string, number> = {};
     order.lines.forEach((line) => {
-      const item = menuItems.find((entry) => entry.id === line.itemId);
+      const item = allItems.find((entry) => entry.id === line.itemId);
       if (!item) return;
       counts[item.categoryId] = (counts[item.categoryId] ?? 0) + line.quantity;
     });
     return counts;
-  }, [order.lines]);
+  }, [order.lines, allItems]);
 
   const showStickyBar = order.count > 0;
 
@@ -58,12 +59,14 @@ function Home() {
           </span>
           <h3>¡Invítanos a tu fiesta o a tus eventos!</h3>
           <p>
-            Llevamos el auténtico sabor y la parrilla nocturna de <strong>Amigo Sam</strong> directo a tu fiesta, cumpleaños o reunión. ¡Arma tu paquete y cotiza sin compromiso!
+            Llevamos el auténtico sabor y la parrilla nocturna de{" "}
+            <strong>Amigo Sam</strong> directo a tu fiesta, cumpleaños o
+            reunión. ¡Arma tu paquete y cotiza sin compromiso!
           </p>
         </div>
         <motion.a
           href={`https://api.whatsapp.com/send?phone=${storeConfig.whatsappNumber}&text=${encodeURIComponent(
-            "¡Hola Amigo Sam! Me gustaría cotizar un servicio de taquiza para un evento/fiesta."
+            "¡Hola Amigo Sam! Me gustaría cotizar un servicio de taquiza para un evento/fiesta.",
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -72,9 +75,7 @@ function Home() {
           whileTap={{ scale: 0.96 }}
         >
           <span className="events-banner__btn-glow" />
-          <span className="events-banner__btn-text">
-            Cotizar por WhatsApp
-          </span>
+          <span className="events-banner__btn-text">Cotizar por WhatsApp</span>
         </motion.a>
       </motion.section>
 
