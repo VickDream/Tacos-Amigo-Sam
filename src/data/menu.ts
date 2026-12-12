@@ -48,7 +48,7 @@ const salsasGroup: OptionGroup = {
     { id: "salsa-jamaica", label: "Salsa Jamaica" },
     { id: "salsa-verde", label: "Salsa Verde" },
     { id: "salsa-pina", label: "Salsa de Piña" },
-    { id: "sin-salsa", label: "Sin salsa" },
+    // { id: "sin-salsa", label: "Sin salsa" },
   ],
 };
 
